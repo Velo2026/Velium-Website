@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELO - Velium Chain</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050816;color:white;font-family:Arial}
+.hero{background:linear-gradient(180deg,#0B1E3A,#050816);padding:40px 20px 30px;text-align:center;border-bottom:2px solid #00FF88}
+.hero img{width:130px;height:130px;border-radius:50%;border:3px solid #00FF88;object-fit:cover}
+.hero h1{font-size:55px;margin:10px 0 0;color:#00FF88;letter-spacing:5px}
+.hero h3{color:#FFD700;letter-spacing:6px;margin:5px}
+.hero p{color:#aaa}
+.nav{position:sticky;top:0;background:#0A0F24;padding:10px;display:flex;gap:8px;justify-content:center;z-index:10}
+.nav button{background:#1A2342;color:white;border:1px solid #00FF88;padding:10px 14px;border-radius:20px;font-weight:bold}
+.nav button.active{background:#00FF88;color:black}
+.wrap{padding:20px;max-width:600px;margin:auto}
+.card{background:#111832;border:1px solid #222E5E;padding:18px;border-radius:18px;margin:14px 0}
+.card b{color:#00FF88}
+.big{font-size:26px;font-weight:bold;color:#00FF88}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#1A2342;padding:15px;border-radius:15px;text-align:center}
+.mini b{display:block;font-size:20px;color:#FFD700}
+.page{display:none}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:none;background:#0A0F24;color:white;border:1px solid #333}
+.btn{background:#00FF88;color:black;padding:13px 20px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+.btn2{background:#FFD700;color:black;padding:12px 18px;border:none;border-radius:12px;font-weight:bold}
+.back{background:transparent;color:#aaa;border:1px solid #333;padding:10px 18px;border-radius:12px;margin-top:10px}
+.footer{text-align:center;color:#666;padding:25px;font-size:13px}
+</style>
+<script>
+function show(id,btn){
+['home','wallet','explorer','dashboard','whitepaper'].forEach(function(x){document.getElementById(x).style.display='none'});
+document.getElementById(id).style.display='block';
+document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active')});
+if(btn) btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function buyNode(){var n=document.getElementById('nodetype').value;alert(n+' Selected!\nVelium Chain - Payment via USDT (BSC)') }
+function sendVELO(){alert('VELO Send Request Received!\nVelium Chain - Mainnet After Launch')}
+function searchTx(){var s=document.getElementById('search').value;alert('Searching on Velium Chain: '+s)}
+</script>
+</head>
+<body>
+
+<div class="hero">
+<img src="received_1552736520006892.jpeg">
+<h1>VELO</h1>
+<h3>VELIUM CHAIN</h3>
+<p>Chain: Velium &nbsp;|&nbsp; Coin: VELO &nbsp;|&nbsp; Fastest Blockchain</p>
+</div>
+
+<div class="nav">
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('wallet',this)">Wallet</button>
+<button onclick="show('explorer',this)">Explorer</button>
+<button onclick="show('dashboard',this)">Dashboard</button>
+<button onclick="show('whitepaper',this)">Whitepaper</button>
+</div>
+
+<div class="wrap">
+
+<div id="home">
+<div class="grid">
+<div class="mini">Block Time<b>0.4s</b></div>
+<div class="mini">Speed<b>52,000+ TPS</b></div>
+<div class="mini">Fee<b>$0.0002</b></div>
+<div class="mini">Supply<b>210M VELO</b></div>
+</div>
+<div class="card"><b>Why Velium Chain?</b><br><br>✅ 0.4s Block - Super Fast<br>✅ $0.0002 Fee - Almost Free<br>✅ 128 Validators - Secure & Decentralized<br>✅ EVM Compatible - Ethereum Apps চলবে</div>
+<div class="card"><b>Buy Node - Early Access</b><br><br>Lite $300 = 6,000 VELO<br>Standard $500 = 10,000 VELO<br>Premium $700 = 14,000 VELO<br>VIP $1,000 = 18,000 VELO<br><button class="btn" onclick="show('dashboard')">Buy Node Now →</button></div>
+</div>
+
+<div id="wallet" class="page">
+<h2 style="text-align:center;color:#FFD700">VELO WALLET</h2>
+<p style="text-align:center;color:#aaa">Velium Chain</p>
+<div class="card"><span style="color:#aaa">Total Balance</span><div class="big">0 VELO</div><span style="color:#aaa">$0.00 USD</span><br><br><b>Address:</b><br>0xVELO...0000<br><b>Chain:</b> Velium<br><b>Coin:</b> VELO</div>
+<div class="card"><b>Send VELO</b><input placeholder="To Address 0x..."><input placeholder="Amount VELO"><button class="btn" onclick="sendVELO()">Send VELO</button></div>
+<div class="card"><b>Receive VELO</b><br><br>Your Address: 0xVELO...0000<br><button class="btn2" onclick="alert('Address Copied!')">Copy Address</button></div>
+<div class="card"><b>History</b><br><br>No Transaction Yet</div>
+<button class="back" onclick="show('home')">← Back to Home</button>
+</div>
+
+<div id="explorer" class="page">
+<h2 style="text-align:center;color:#FFD700">VELIUM EXPLORER</h2>
+<p style="text-align:center;color:#aaa">Chain: Velium | Coin: VELO</p>
+<div class="card"><b>Search Velium Chain</b><input id="search" placeholder="Tx Hash / Block / Address"><button class="btn" onclick="searchTx()">Search</button></div>
+<div class="grid">
+<div class="mini">Latest Block<b>#12,480,291</b></div>
+<div class="mini">Validators<b>128</b></div>
+<div class="mini">Total Tx<b>8.4M+</b></div>
+<div class="mini">Block Time<b>0.4s</b></div>
+</div>
+<div class="card"><b>Latest Transactions</b><br><br>0x8f2a...91c4 | 1,000 VELO | ✅ Success<br>0x3b7d...22a8 | 500 VELO | ✅ Success<br>0x9c1e...77b2 | 2,500 VELO | ✅ Success</div>
+<button class="back" onclick="show('home')">← Back to Home</button>
+</div>
+
+<div id="dashboard" class="page">
+<h2 style="text-align:center;color:#FFD700">VELO DASHBOARD</h2>
+<p style="text-align:center;color:#aaa">Velium Chain - Node Mining</p>
+<div class="card"><b>My Mining</b><br><br>My Nodes: 0<br>Mined: 0 VELO<br>Daily Release: 0 VELO / Day<br>Total Earning: $0</div>
+<div class="card"><b>Buy Velium Node</b><select id="nodetype"><option>Lite - $300 = 6,000 VELO</option><option>Standard - $500 = 10,000 VELO</option><option>Premium - $700 = 14,000 VELO</option><option>VIP - $1,000 = 18,000 VELO</option></select><button class="btn" onclick="buyNode()">Buy Node</button><p style="color:#aaa;font-size:13px">Payment: USDT (BSC) + TxID Verify on BscScan</p></div>
+<button class="back" onclick="show('home')">← Back to Home</button>
+</div>
+
+<div id="whitepaper" class="page">
+<h2 style="text-align:center;color:#FFD700">VELIUM WHITEPAPER</h2>
+<p style="text-align:center;color:#aaa">Chain: Velium | Coin: VELO | V1.0 - 2026</p>
+<div class="card"><b>1. Introduction</b><br><br>Velium is a next-generation decentralized blockchain. VELO is the native coin of Velium Chain. Used for gas fee, staking, node mining and payments.</div>
+<div class="card"><b>2. Specifications</b><br><br>Chain: Velium<br>Coin: VELO<br>Total Supply: 210,000,000 VELO<br>Block Time: 0.4s<br>TPS: 52,000+<br>Validators: 128<br>Fee: $0.0002<br>EVM Compatible</div>
+<div class="card"><b>3. Tokenomics</b><br><br>20% Team - 42M VELO - Locked<br>50% Node Sale - 105M VELO - 5 Years<br>30% Mining / Ecosystem - 63M VELO - 20 Years</div>
+<div class="card"><b>4. Node Sale</b><br><br>Total 10,500 Nodes, 3 Phases<br>Lite $300, Standard $500, Premium $700, VIP $1000</div>
+<div class="card"><b>5. Roadmap</b><br><br>Phase 1: Website, Whitepaper, Node Sale<br>Phase 2: Testnet, Wallet, Explorer, Dashboard<br>Phase 3: Mainnet, PancakeSwap, CoinMarketCap<br>Phase 4: Global Ecosystem</div>
+<button class="back" onclick="show('home')">← Back to Home</button>
+</div>
+
+</div>
+<div class="footer">© 2026 Velium Chain - Coin: VELO<br>Original Velium Project - All Rights Reserved</div>
+</body>
+</html>
