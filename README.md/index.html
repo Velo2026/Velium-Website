@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velium - Global Decentralized Network</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#070714;color:#fff;max-width:900px;margin:auto;padding:0 16px 40px;line-height:1.6}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:10px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#00ff88,#7b2bff);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#000}
+  .logo b{font-size:22px;letter-spacing:1px}
+  .logo b i{color:#00ff88;font-style:normal}
+  .logo small{display:block;font-size:10px;color:#aaa;letter-spacing:2px}
+  .live{border:1px solid #00ff88;color:#00ff88;padding:6px 12px;border-radius:20px;font-size:12px}
+  .tabs{display:flex;gap:8px;background:#12121f;padding:6px;border-radius:14px;flex-wrap:wrap;margin-bottom:18px}
+  .tabs button{flex:1;min-width:100px;padding:11px;border:none;border-radius:10px;background:transparent;color:#aaa;font-weight:bold;cursor:pointer}
+  .tabs button.active{background:linear-gradient(135deg,#00ff88,#7b2bff);color:#000}
+  .page{display:none}.page.active{display:block}
+  .hero{text-align:center;padding:25px 10px}
+  .hero h1{font-size:38px;background:linear-gradient(90deg,#00ff88,#7b2bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{color:#aaa;margin-top:10px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .card{flex:1;min-width:140px;background:#151524;border:1px solid #2a2a4a;padding:14px;border-radius:14px;text-align:center}
+  .card b{color:#00ff88;font-size:20px;display:block}.card span{font-size:12px;color:#aaa}
+  .box{background:#151524;border:1px solid #2a2a4a;border-radius:16px;padding:18px;margin-bottom:16px}
+  .box h2,.box h3{color:#00ff88;margin-bottom:10px}.box p{color:#ddd;font-size:14.5px;margin-bottom:10px}
+  .box ul{margin-left:18px;color:#ddd;font-size:14.5px}.box li{margin-bottom:6px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0c0c18;color:#fff;outline:none;margin-bottom:10px}
+  button.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-size:15px;margin-bottom:10px}
+  .btn-green{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#000}
+  .btn-purple{background:linear-gradient(135deg,#7b2bff,#a855f7);color:#fff}
+  .btn-dark{background:#2a2a4a;color:#fff}
+  .btn-outline{background:transparent;color:#00ff88;border:1px solid #00ff88}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+  .block{background:#0c0c18;padding:12px;border-radius:10px;margin-bottom:10px;border-left:4px solid #7b2bff}
+  .block p{font-size:13px;word-break:break-all}
+  .tx{background:#0c0c18;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+  .tx b{color:#00ff88}
+  .node{display:flex;justify-content:space-between;align-items:center;background:#0c0c18;padding:12px;border-radius:12px;margin-bottom:10px;border-left:4px solid #00ff88}
+  .node small{color:#aaa;display:block;font-size:12px}.node .right{text-align:right}.node .right b{color:#00ff88}
+  .badge{background:#00ff88;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
+  .badge-off{background:#333;color:#aaa;font-size:11px;padding:3px 8px;border-radius:20px}
+  .bar{height:8px;background:#333;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00ff88,#7b2bff);width:65%}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th{background:#0c0c18;color:#00ff88;text-align:left;padding:10px;border:1px solid #2a2a4a}
+  td{padding:10px;border:1px solid #2a2a4a;color:#ddd}
+  .demo{background:#2a1a00;border:1px solid #ffaa00;color:#ffcc00;text-align:center;padding:11px;border-radius:12px;font-size:13px;margin-bottom:16px}
+  .footer{text-align:center;color:#555;font-size:12px;margin-top:20px}.footer b{color:#00ff88}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo"><div class="logo-icon">V</div><div><b>VEL<i>IUM</i></b><small>GLOBAL NETWORK</small></div></div>
+  <span class="live">DEMO LIVE</span>
+</div>
+
+<div class="demo">Demo Website - No Real Money / No Payment - Testnet View Only</div>
+
+<div class="tabs">
+  <button class="active" onclick="show('home',this)">Home</button>
+  <button onclick="show('wallet',this)">Wallet</button>
+  <button onclick="show('explorer',this)">Explorer</button>
+  <button onclick="show('dashboard',this)">Dashboard</button>
+  <button onclick="show('whitepaper',this)">Whitepaper</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero"><h1>VELIUM<br>Global Decentralized Network</h1><p>Fast, Low-Cost, EVM Compatible Blockchain. Built for payments, apps, and everyday transactions.</p></div>
+  <div class="stats">
+    <div class="card"><b>0.4s</b><span>Block Time</span></div>
+    <div class="card"><b>52,000+</b><span>TPS - Lab Test</span></div>
+    <div class="card"><b>$0.0002</b><span>Fee Per Tx</span></div>
+    <div class="card"><b>210M</b><span>Total Supply VLM</span></div>
+  </div>
+  <div class="box"><h3>Why Velium?</h3><p><b>1. Fast:</b> 0.4s block time. <b>2. Low Fee:</b> Around $0.0002. <b>3. EVM Compatible:</b> Solidity, MetaMask, Remix. <b>4. Easy:</b> Simple wallet and explorer.</p></div>
+  <div class="box"><h3>Quick Links</h3><p>Use tabs above to open Wallet, Explorer, Dashboard and Whitepaper. All in one file.</p></div>
+</div>
+
+<!-- WALLET -->
+<div id="wallet" class="page">
+  <div class="box" style="background:linear-gradient(135deg,#00ff88,#7b2bff);color:#fff;text-align:center"><small>Your Balance</small><h2 style="color:#fff;font-size:32px">28,450 VLM</h2><p style="color:#fff">VLM8f2a9c7e1b4a...31d4</p></div>
+  <div class="box"><h3>Send VLM - Demo</h3><input placeholder="Receiver Address - VLM..."><input type="number" placeholder="Amount - e.g. 5"><button class="btn btn-purple" onclick="alert('Demo - Send will not work')">Send</button><button class="btn btn-green" onclick="alert('Demo - Mine will not work')">Mine Now (+10 VLM Demo)</button></div>
+  <div class="box"><h3>My Transactions</h3><div class="tx"><span>Received - Block #128</span><b>+10 VLM</b></div><div class="tx"><span>Sent - Block #127</span><b>-5 VLM</b></div><div class="tx"><span>Received - Block #126</span><b>+10 VLM</b></div></div>
+</div>
+
+<!-- EXPLORER -->
+<div id="explorer" class="page">
+  <div class="stats"><div class="card"><b>1,248</b><span>Total Blocks</span></div><div class="card"><b>5,642</b><span>Total Tx</span></div><div class="card"><b>0.4s</b><span>Block Time</span></div></div>
+  <div class="box"><h3>Search</h3><input placeholder="Wallet / Block / Tx Hash..."><button class="btn btn-green" onclick="alert('Demo Search')">Search</button></div>
+  <div class="box"><h3>Latest Blocks</h3><div class="block"><p><b>Block #1248</b> - 29 Dec 2026</p><p>Hash: 00a8f2...9c31 | Tx: 3</p></div><div class="block"><p><b>Block #1247</b> - 29 Dec 2026</p><p>Hash: 00b91e...44a2 | Tx: 2</p></div><div class="block"><p><b>Block #1246</b> - 29 Dec 2026</p><p>Hash: 00c12d...77f8 | Tx: 5</p></div></div>
+  <div class="box"><h3>Latest Transactions</h3><div class="tx"><span>VLM8f2... to VLM71a...</span><b>5 VLM</b></div><div class="tx"><span>MINING to VLM8f2...</span><b>10 VLM</b></div><div class="tx"><span>VLM33c... to VLM8f2...</span><b>12 VLM</b></div></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+  <div class="stats"><div class="card"><b>142.5 VLM</b><span>Today Mined</span></div><div class="card"><b>8,450 VLM</b><span>Total Mined</span></div><div class="card"><b>3</b><span>Active Nodes</span></div></div>
+  <div class="box"><h3>My Nodes</h3>
+    <div class="node"><div><b>Standard Node #01</b><small>10,000 VLM - Daily: 45 VLM</small></div><div class="right"><span class="badge">ACTIVE</span><br><span style="font-size:11px;color:#aaa">65% Mined</span></div></div>
+    <div class="node"><div><b>Lite Node #02</b><small>6,000 VLM - Daily: 27 VLM</small></div><div class="right"><span class="badge">ACTIVE</span><br><span style="font-size:11px;color:#aaa">42% Mined</span></div></div>
+    <div class="node" style="border-left-color:#7b2bff;opacity:.7"><div><b>Premium Node #03</b><small>14,000 VLM - Daily: 68 VLM</small></div><div class="right"><span class="badge-off">PENDING</span><br><span style="font-size:11px;color:#aaa">0% Mined</span></div></div>
+    <div class="bar"><i></i></div><p style="font-size:12px;color:#aaa;text-align:center">Total Mining Progress: 65%</p>
+  </div>
