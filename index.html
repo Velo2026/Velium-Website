@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELO - Velium Chain</title>
+<style>
+body{margin:0;background:#050816;color:white;font-family:Arial;text-align:center}
+.hero{background:linear-gradient(180deg,#0B1E3A,#050816);padding:30px 20px;border-bottom:2px solid #00FF88}
+.hero img{width:110px;height:110px;border-radius:50%;border:3px solid #00FF88;object-fit:cover}
+.hero h1{font-size:48px;margin:8px 0 0;color:#00FF88;letter-spacing:5px}
+.hero h3{color:#FFD700;letter-spacing:5px;margin:5px}
+.wrap{padding:20px;max-width:600px;margin:auto}
+.card{background:#111832;border:1px solid #222E5E;padding:18px;border-radius:18px;margin:14px 0;text-align:left}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:none;background:#0A0F24;color:white;border:1px solid #333;box-sizing:border-box}
+.btn{background:#00FF88;color:black;padding:13px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+.btn2{background:#FFD700;color:black;padding:12px;border:none;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+.nav{background:#0A0F24;padding:10px;display:flex;gap:5px;justify-content:center;position:sticky;top:0;flex-wrap:wrap}
+.nav button{background:#1A2342;color:white;border:1px solid #00FF88;padding:9px 11px;border-radius:20px;font-weight:bold;font-size:13px}
+.page{display:none}
+.mini{background:#1A2342;padding:15px;border-radius:15px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.back{background:transparent;color:#aaa;border:1px solid #333;padding:10px 18px;border-radius:12px;margin-top:10px}
+.codebox{background:#000;color:#00FF88;padding:15px;border-radius:12px;text-align:center;font-size:13px;letter-spacing:1px;font-weight:bold;word-break:break-all}
+.refbox{background:#000;color:#FFD700;padding:12px;border-radius:12px;word-break:break-all;font-size:13px}
+.wp{background:#fff;color:#111;padding:22px;border-radius:18px;text-align:left;line-height:1.6}
+.wp h1{color:#5B2EFF;text-align:center;font-size:32px;margin:0}
+.wp h2{color:#5B2EFF;border-bottom:2px solid #00FF88;padding-bottom:5px;margin-top:28px}
+.wp h3{color:#0B1E3A}
+.wp code{background:#eee;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.wp table{width:100%;border-collapse:collapse;font-size:14px}
+.wp th,.wp td{border:1px solid #ddd;padding:8px;text-align:left}
+.wp th{background:#5B2EFF;color:white}
+.wp .disclaimer{background:#FFF3CD;border:1px solid #FFD700;padding:12px;border-radius:12px;color:#333}
+.wp .lockbox{background:#E8FFE8;border:2px solid #00AA00;padding:15px;border-radius:12px;color:#003300;font-weight:bold;text-align:center;font-size:16px}
+</style>
+<script>
+var user=null;
+var mySecret="VELO"+Math.floor(100000+Math.random()*900000);
+var PAYADDR="0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2";
+function copyPay(){navigator.clipboard.writeText(PAYADDR);alert('USDT Address Copied!');}
+function copyVLM(){navigator.clipboard.writeText('VLM8f2a9c7e1b4a000000000000000031d4');alert('VLM Address Copied!');}
+function signup(){var e=document.getElementById('email').value;var p=document.getElementById('pass').value;if(!e||!p){alert('Enter Email + Password');return}localStorage.setItem('velo_user',e);localStorage.setItem('velo_pass',p);localStorage.setItem('velo_refcode','VELO-'+e.split('@')[0].toUpperCase()+Math.floor(100+Math.random()*900));localStorage.setItem('velo_2fa','OFF');user=e;alert('Account Created!');enterSite();}
+function login(){var e=document.getElementById('email').value;var p=document.getElementById('pass').value;if(e==localStorage.getItem('velo_user')&&p==localStorage.getItem('velo_pass')){if(localStorage.getItem('velo_2fa')=='ON'){var c=prompt('Enter Google Authenticator Code (Demo: 123456)');if(c!='123456'){alert('Wrong Code!');return}}user=e;enterSite();}else{alert('Wrong Email / Password!');}}
+function enterSite(){document.getElementById('loginpage').style.display='none';document.getElementById('mainpage').style.display='block';document.getElementById('username').innerText=user;loadSecurity();show('home');}
+function logout(){document.getElementById('loginpage').style.display='block';document.getElementById('mainpage').style.display='none';}
+function show(id){['home','wallet','explorer','dashboard','whitepaper','security','commission','withdraw'].forEach(function(x){document.getElementById(x).style.display='none'});document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function changePass(){var oldp=document.getElementById('oldpass').value;var newp=document.getElementById('newpass').value;var newp2=document.getElementById('newpass2').value;if(oldp!=localStorage.getItem('velo_pass')){alert('Old Password Wrong!');return}if(newp!=newp2){alert('New Password Not Match!');return}localStorage.setItem('velo_pass',newp);alert('Password Changed Successfully!');}
+function enable2FA(){var c=document.getElementById('gcode').value;if(c=='123456'){localStorage.setItem('velo_2fa','ON');alert('Google Authenticator ON');loadSecurity();}else{alert('Wrong Code! Demo: 123456');}}
+function disable2FA(){localStorage.setItem('velo_2fa','OFF');alert('2FA OFF');loadSecurity();}
+function loadSecurity(){var code=localStorage.getItem('velo_refcode')||'VELO-USER123';var link='https://velo2026.github.io/Velium-Website/?ref='+code;document.getElementById('myrefcode').innerText=code;document.getElementById('myreflink').innerText=link;document.getElementById('myrefcode2').innerText=code;document.getElementById('myreflink2').innerText=link;document.getElementById('mysecret').innerText=mySecret;document.getElementById('faStatus').innerText=localStorage.getItem('velo_2fa')=='ON'?'ON':'OFF';}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('myreflink').innerText);alert('Referral Link Copied!');}
+function copyRef2(){navigator.clipboard.writeText(document.getElementById('myreflink2').innerText);alert('Referral Link Copied!');}
+function buyNode(){var n=document.getElementById('nodetype').value;var tx=document.getElementById('txid').value;if(!tx){alert('Enter TxID First!');return}alert(n+' Order Received! TxID: '+tx);}
+function sendVELO(){var to=document.getElementById('sendto').value;var amt=document.getElementById('sendamt').value;if(!to||!amt){alert('Enter Address + Amount');return}alert('VELO Send Request Received!');}
+function searchTx(){var s=document.getElementById('search').value;if(!s){alert('Enter Tx / Block / Address');return}alert('Searching: '+s);}
+function requestWithdraw(){var amt=document.getElementById('wamount').value;var addr=document.getElementById('waddr').value;var code=document.getElementById('wcode').value;if(!amt||!addr){alert('Enter Amount + Wallet Address');return}if(Number(amt)<100){alert('Minimum Withdraw: 100 VLM');return}if(localStorage.getItem('velo_2fa')=='ON' && code!='123456'){alert('Wrong Google Authenticator Code!');return}alert('Withdraw Request Received! Amount: '+amt+' VLM');}
+</script>
+</head>
+<body>
+<div id="loginpage"><div class="hero"><img src="received_1552736520006892.jpeg"><h1>VELO</h1><h3>VELIUM CHAIN</h3><p>Chain: Velium | Coin: VELO | Total Supply: 210M VLM</p></div><div class="wrap"><div class="card"><h2 style="text-align:center;color:#FFD700">Login / Create Account</h2><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><button class="btn2" onclick="signup()">Create Account</button></div></div></div>
+<div id="mainpage" style="display:none">
+<div class="hero" style="padding:20px"><h1 style="font-size:38px">VELO</h1><h3>VELIUM CHAIN</h3><p>Welcome: <span id="username"></span><br>VELO Total: 210,000,000 VLM<br><button onclick="logout()" style="background:#ff4444;color:white;border:none;padding:7px 14px;border-radius:10px;margin-top:8px">Logout</button></p></div>
+<div class="nav"><button onclick="show('home')">Home</button><button onclick="show('wallet')">Wallet</button><button onclick="show('commission')">Commission</button><button onclick="show('withdraw')">Withdraw</button><button onclick="show('explorer')">Explorer</button><button onclick="show('dashboard')">Dashboard</button><button onclick="show('whitepaper')">Whitepaper</button><button onclick="show('security')">Security</button></div>
+<div class="wrap">
+<div id="home">
+<div class="grid"><div class="mini">Block Time<b style="display:block;color:#FFD700">0.4s</b></div><div class="mini">Speed<b style="display:block;color:#FFD700">52,000+ TPS</b></div><div class="mini">Fee<b style="display:block;color:#FFD700">$0.0002</b></div><div class="mini">VELO Total<b style="display:block;color:#FFD700">210M VLM</b></div></div>
+<div class="card"><b style="color:#00FF88">VELO TOTAL SUPPLY</b><br><br>Total Supply: 210,000,000 VLM<br>Team: 42,000,000 VLM - 20% Locked<br>Node Sale: 105,000,000 VLM - 50% - 5 Years<br>Mining / Ecosystem: 63,000,000 VLM - 30% - 20 Years<br>No Extra Minting</div>
+<div class="card" style="border:2px solid #00FF88"><b style="color:#00FF88">LOCKED IN NODE</b><br><br>No Coins Will Be Sold Directly In Market.<br>All Supply Locked In Node & Mining.<br>Only Daily Mining Release Will Enter Market.</div>
+<div class="card"><b style="color:#00FF88">Buy Node - Pay With USDT</b><br><br>Lite $300 = 6,000 VLM - 27 VLM / Day<br>Standard $500 = 10,000 VLM - 45 VLM / Day<br>Premium $700 = 14,000 VLM - 68 VLM / Day<br>VIP $1,000 = 18,000 VLM - 82 VLM / Day<br><button class="btn" onclick="show('dashboard')">Buy Node Now</button></div>
+</div><div id="wallet" class="page"><h2 style="color:#FFD700">VELO WALLET</h2>
+<div class="card"><b>Balance:</b> 0 VLM ($0)<br><b>Mined:</b> 0 VLM<br><b>Commission:</b> 0 VLM<br><b>Withdrawable:</b> 0 VLM</div>
+<div class="card"><b>My VLM Wallet Address</b><br><br>Address:<div class="codebox">VLM8f2a9c7e1b4a000000000000000031d4</div><br>Format: VLM + 30 Characters<br>Chain: Velium | Coin: VLM / VELO<br><button class="btn2" onclick="copyVLM()">Copy VLM Address</button></div>
+<div class="card"><b>Send VLM</b><input id="sendto" placeholder="To Address VLM..."><input id="sendamt" placeholder="Amount VLM"><button class="btn" onclick="sendVELO()">Send VLM</button></div>
+<div class="card"><b>USDT Payment Address - Node Buy</b><br><br>Network: BSC (BEP20) - USDT<br>Address:<div class="codebox">0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</div><br><button class="btn2" onclick="copyPay()">Copy USDT Address</button><p style="font-size:13px;color:#aaa">Only send USDT on BSC Network. Other network will be lost.</p></div>
+<button class="back" onclick="show('home')">Back</button></div>
+<div id="commission" class="page"><h2 style="color:#FFD700">COMMISSION</h2>
+<div class="card"><b>My Referral Commission</b><br><br>Total Referrals: 0<br>Referral Commission Rate: 5%<br>Total Commission Earned: 0 VLM ($0)<br>Available Commission: 0 VLM<br>Withdrawn Commission: 0 VLM</div>
+<div class="card"><b>Commission Levels</b><br><br>Level 1 - Direct Referral: 5%<br>Level 2 - Indirect: 2%<br>Level 3 - Indirect: 1%<br><br>Example: Your friend buys VIP $1000 Node<br>You Get: 5% = 900 VLM Commission</div>
+<div class="card"><b>My Referral Link</b><br><br>Code:<div class="codebox" id="myrefcode" style="font-size:16px">VELO-USER123</div><br>Link:<div class="refbox" id="myreflink">https://velo2026.github.io/Velium-Website/?ref=VELO-USER123</div><br><button class="btn" onclick="copyRef()">Copy Referral Link</button></div>
+<div class="card"><b>Referral History</b><br><br>No Referrals Yet</div>
+<button class="btn" onclick="show('withdraw')">Withdraw Commission</button><br><button class="back" onclick="show('home')">Back</button></div>
+<div id="withdraw" class="page"><h2 style="color:#FFD700">WITHDRAW</h2>
+<div class="card"><b>Withdrawable Balance</b><br><br>Mining Balance: 0 VLM<br>Commission Balance: 0 VLM<br>Total Withdrawable: 0 VLM<br>Minimum Withdraw: 100 VLM<br>Withdraw Fee: 2%</div>
+<div class="card"><b>Withdraw VLM</b><br><br><select id="wtype"><option>Withdraw Type: VLM - Velium Chain</option><option>Withdraw Type: USDT - BSC</option></select><input id="wamount" placeholder="Amount - Min 100 VLM"><input id="waddr" placeholder="Your Wallet Address - VLM... or 0x... USDT"><input id="wcode" placeholder="Google Authenticator Code - Demo: 123456"><button class="btn" onclick="requestWithdraw()">Request Withdraw</button><p style="font-size:13px;color:#aaa">Google Authenticator Required For Withdraw.<br>Withdraw Time: 24-48 Hours - Admin Approval</p></div>
+<div class="card"><b>Withdraw History</b><br><br>No Withdraw Yet<br>Status: -</div>
+<button class="back" onclick="show('home')">Back</button></div>
+<div id="explorer" class="page"><h2 style="color:#FFD700">VELIUM EXPLORER</h2><div class="card"><b>Search Velium Chain</b><input id="search" placeholder="Tx / Block / Address"><button class="btn" onclick="searchTx()">Search</button></div><div class="card"><b>Latest Block:</b> #12,480,291<br><b>Validators:</b> 128<br><b>Total Tx:</b> 8.4M+<br><b>VELO Total:</b> 210,000,000 VLM</div><button class="back" onclick="show('home')">Back</button></div>
+<div id="dashboard" class="page"><h2 style="color:#FFD700">VELO DASHBOARD</h2><div class="card"><b>My Mining</b><br><br>My Nodes: 0<br>Mined: 0 VLM<br>Daily Release: 0 VLM / Day<br>Total Earning: $0<br>VELO Total Supply: 210,000,000 VLM</div>
+<div class="card"><b>Buy Velium Node - Step by Step</b><br><br><b>Step 1:</b> Select Node<br><select id="nodetype"><option>Lite - $300 = 6,000 VLM</option><option>Standard - $500 = 10,000 VLM</option><option>Premium - $700 = 14,000 VLM</option><option>VIP - $1,000 = 18,000 VLM</option></select><br><b>Step 2:</b> Send USDT To This Address<br><div style="background:#FFF8DC;color:#333;padding:12px;border-radius:12px;word-break:break-all;font-weight:bold">0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</div><p style="font-size:13px;color:#aaa">Network: BSC (BEP20) | Coin: USDT</p><button class="btn2" onclick="copyPay()">Copy USDT Address</button><br><br><b>Step 3:</b> Enter TxID<br><input id="txid" placeholder="TxID / Transaction Hash - 0x..."><button class="btn" onclick="buyNode()">Submit Order</button></div>
+<button class="back" onclick="show('home')">Back</button></div>
+<div id="whitepaper" class="page">
+<div class="wp">
+<img src="received_1552736520006892.jpeg" style="width:100px;height:100px;border-radius:50%;display:block;margin:auto;border:3px solid #00FF88">
+<h1>VELIUM WHITEPAPER</h1>
+<p style="text-align:center"><b>Version 1.0 - Testnet</b><br>Global Decentralized Network</p>
+<div class="disclaimer"><b>Disclaimer</b><br>This document is for technical information and demonstration only. It is not investment advice, not a financial offer, and does not guarantee any profit, price, or return. VLM is a testnet utility token for testing the network.</div>
+<h2>1. Abstract</h2>
+<p>Velium is a fast, low-cost, EVM-compatible blockchain designed for payments, decentralized apps, and everyday transactions.</p>
+<ul><li>Block Time: 0.4 seconds</li><li>Throughput: Up to 52,000 TPS in lab test conditions</li><li>Fee: Around $0.0002 per transaction</li><li>Validators: 128 planned validators for mainnet</li></ul>
+<h2>2. Vision</h2>
+<p>To build a Global Decentralized Network where anyone can send value, build apps, and run a node with low cost and high speed.</p>
+<h2>3. How Velium Works</h2>
+<h3>3.1 Blocks</h3>
+<ul><li>Block Index</li><li>Timestamp</li><li>Previous Block Hash</li><li>Transactions List</li><li>Nonce</li><li>Block Hash</li></ul>
+<p>Hash formula: <code>SHA256(index + transactions + timestamp + previous_hash + nonce)</code></p>
+<h3>3.2 Transactions</h3>
+<ul><li>Sender Address</li><li>Receiver Address</li><li>Amount in VLM</li><li>Transaction ID</li><li>Timestamp</li></ul>
+<h3>3.3 Consensus - Testnet</h3>
+<p>Testnet uses Proof of Work with low difficulty for testing. Mainnet plan uses Delegated Proof of Stake (DPoS) + Validator rotation.</p>
+<h3>3.4 Wallet</h3>
+<ul><li>Private Key: Kept by user only, never shared</li><li>Public Key: Used to generate address</li><li>Address Format: <code>VLM + 30 characters</code></li></ul>
+<h3>3.5 Smart Contracts</h3>
+<p>Velium is EVM Compatible. Developers can deploy Solidity contracts, use MetaMask, Remix, Hardhat, and standard EVM tools.</p>
+<h2>4. VLM Token</h2>
+<table><tr><th>Item</th><th>Details</th></tr><tr><td>Name</td><td>Velium</td></tr><tr><td>Ticker</td><td>VLM</td></tr><tr><td>Total Supply</td><td>210,000,000 VLM</td></tr><tr><td>Decimals</td><td>18</td></tr><tr><td>Type</td><td>Native Coin</td></tr><tr><td>Network</td><td>Velium Chain</td></tr><tr><td>Fee Token</td><td>VLM</td></tr></table>
+<h2>5. Tokenomics</h2>
+<table><tr><th>Allocation</th><th>Percent</th><th>Amount</th><th>Release</th></tr><tr><td>Founder / Team</td><td>20%</td><td>42,000,000 VLM</td><td>Locked, vesting</td></tr><tr><td>Node Sale</td><td>50%</td><td>105,000,000 VLM</td><td>Released over 5 years via mining</td></tr><tr><td>Mining / Ecosystem</td><td>30%</td><td>63,000,000 VLM</td><td>Released over 20 years</td></tr></table>
+<p><b>Total: 210,000,000 VLM</b><br>No extra minting after total supply is reached.</p>
+<div class="lockbox">NO COINS WILL BE SOLD DIRECTLY IN MARKET.<br>ALL SUPPLY LOCKED IN NODE & MINING.<br>ONLY DAILY MINING RELEASE WILL ENTER MARKET.</div>
+<h2>6. Node System - Demo Model</h2>
+<table><tr><th>Node</th><th>Price (Demo)</th><th>VLM Allocation</th><th>Daily Mining (Demo)</th></tr><tr><td>Lite</td><td>$300</td><td>6,000 VLM</td><td>27 VLM</td></tr><tr><td>Standard</td><td>$500</td><td>10,000 VLM</td><td>45 VLM</td></tr><tr><td>Premium</td><td>$700</td><td>14,000 VLM</td><td>68 VLM</td></tr><tr><td>VIP</td><td>$1,000</td><td>18,000 VLM</td><td>82 VLM</td></tr></table>
+<p>Total Nodes Planned: 10,500<br>Phases: 3 Phases</p>
+<p><b>Payment:</b> USDT (BSC) to: <code>0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</code><br>Network: BSC (BEP20) | Verify on BscScan.com</p>
+<h2>7. Roadmap</h2>
+<p><b>Phase 1 - Testnet:</b> Core code, Wallet, Explorer, Dashboard, Whitepaper V1</p>
+<p><b>Phase 2 - Public Testnet:</b> Faucet, Validator test, Bug bounty</p>
+<p><b>Phase 3 - Mainnet Preparation:</b> Audit, Validator selection, Explorer V2, Mobile wallet</p>
+<p><b>Phase 4 - Mainnet:</b> Mainnet launch, DEX listing, CoinMarketCap / CoinGecko application</p>
+<h2>8. Explorer Features</h2>
+<ul><li>View all blocks</li><li>View all transactions</li><li>Search by wallet / block / transaction hash</li><li>Check wallet balance</li><li>View network stats</li></ul>
+<h2>9. Security</h2>
+<ul><li>Private keys are never stored on server in testnet demo</li><li>All hashes use SHA256</li><li>Transactions are verified before adding to block</li><li>No admin can change balance without a valid transaction</li><li>Future audit planned before mainnet</li><li>Google Authenticator 2FA required for Withdraw</li></ul>
+<h2>10. Use Cases</h2>
+<ol><li>Fast payments</li><li>Micro-transactions</li><li>DeFi apps</li><li>NFT minting</li><li>Gaming rewards</li><li>Cross-border transfers</li></ol>
+<h2>11. Team &amp; Governance</h2>
+<ul><li>Proposal system</li><li>Validator voting</li><li>Community voting for major upgrades</li></ul>
+<h2>12. Contact &amp; Links</h2>
+<ul><li>Website: https://velo2026.github.io/Velium-Website/</li><li>Explorer: https://velo2026.github.io/Velium-Website/</li><li>GitHub: https://github.com/Velo2026/Velium-Website</li><li>Email: support@velium.com</li><li>USDT Payment (BSC): 0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</li></ul>
+<h2>13. Wallet Address</h2>
+<ul><li>VLM Wallet Address Format: VLM + 30 Characters</li><li>Example: VLM8f2a9c7e1b4a...31d4</li><li>Chain: Velium | Coin: VLM / VELO</li><li>Private Key: Kept by user only, never shared</li></ul>
+<p><b>USDT Payment Address (BSC):</b> <code>0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</code></p>
+<ul><li>Network: BSC (BEP20)</li><li>Coin: USDT</li><li>Use: Node Buy Payment Only</li><li>Verify On: BscScan.com</li></ul>
+<h2>14. Commission</h2>
+<table><tr><th>Level</th><th>Rate</th><th>Example</th></tr><tr><td>Level 1 - Direct</td><td>5%</td><td>Friend Buys VIP $1000 Node = 900 VLM Commission</td></tr><tr><td>Level 2 - Indirect</td><td>2%</td><td>2nd Level Buy = 2% Commission</td></tr><tr><td>Level 3 - Indirect</td><td>1%</td><td>3rd Level Buy = 1% Commission</td></tr></table>
+<p>Referral Link Format: <code>https://velo2026.github.io/Velium-Website/?ref=VELO-USER123</code></p>
+<h2>15. Withdraw</h2>
+<ul><li>Minimum Withdraw: 100 VLM</li><li>Withdraw Fee: 2%</li><li>Withdraw Type 1: VLM - Velium Chain - To VLM Address</li><li>Withdraw Type 2: USDT - BSC - To 0x Address</li><li>Withdraw Time: 24-48 Hours - Admin Approval</li><li>Google Authenticator Code Required For Every Withdraw</li></ul>
+<h2>16. Google Authentication</h2>
+<ul><li>App: Google Authenticator</li><li>Setup: + - Enter Setup Key - Enter Secret Key From Security Page</li><li>Account Name: VELO / VELIUM</li><li>Issuer: Velium Chain</li><li>Required For: Login (If ON) + Withdraw (Always)</li><li>Without Correct 6 Digit Code, Login / Withdraw Will Not Work</li></ul>
+<h2>17. VELO Total</h2>
+<table><tr><th>Item</th><th>Details</th></tr><tr><td>Total Supply</td><td>210,000,000 VLM</td></tr><tr><td>Team Locked</td><td>42,000,000 VLM - 20%</td></tr><tr><td>Node Sale</td><td>105,000,000 VLM - 50%</td></tr><tr><td>Mining / Ecosystem</td><td>63,000,000 VLM - 30%</td></tr><tr><td>Total Nodes</td><td>10,500 Nodes - 3 Phases</td></tr><tr><td>Direct Market Sale</td><td>0 VLM</td></tr><tr><td>Circulating Supply At Launch</td><td>0 VLM - Only Daily Mining Release</td></tr></table>
+<p><b>VELO Total = 210,000,000 VLM - No Extra Minting</b></p>
+<p style="text-align:center;color:#888">--- End of Whitepaper V1.0 - Testnet ---</p>
+</div>
+<button class="back" onclick="show('home')">Back</button>
+</div>
+<div id="security" class="page">
+<h2 style="color:#FFD700">ACCOUNT SECURITY</h2>
+<div class="card"><b>1. Password Change</b><br><br><input id="oldpass" type="password" placeholder="Old Password"><input id="newpass" type="password" placeholder="New Password"><input id="newpass2" type="password" placeholder="Confirm New Password"><button class="btn" onclick="changePass()">Change Password</button></div>
+<div class="card"><b>2. Google Authenticator - 2FA</b><br><br>Status: <span id="faStatus">OFF</span><br><br><b>Step 1:</b> Open Google Authenticator App<br><b>Step 2:</b> + - Enter Setup Key - Enter Secret Below<br><div class="codebox" id="mysecret">VELO123456</div><br><b>Step 3:</b> Enter 6 Digit Code From App<br><input id="gcode" placeholder="6 Digit Code - Demo: 123456"><button class="btn" onclick="enable2FA()">Enable 2FA</button><button class="btn2" onclick="disable2FA()">Disable 2FA</button><p style="font-size:13px;color:#aaa">2FA Required For Withdraw. Without Code, Withdraw Will Not Work.</p></div>
+<div class="card"><b>3. Referral Link</b><br><br>Your Code:<div class="codebox" id="myrefcode2" style="font-size:16px">VELO-USER123</div><br>Your Link:<div class="refbox" id="myreflink2">https://velo2026.github.io/Velium-Website/?ref=VELO-USER123</div><br><button class="btn" onclick="copyRef2()">Copy Referral Link</button></div>
+<button class="back" onclick="show('home')">Back</button>
+</div>
+</div>
+<p style="color:#666;font-size:13px;padding:20px">© 2026 Velium Chain - Coin: VLM / VELO - Total: 210,000,000 VLM<br>Contact: support@velium.com<br>USDT (BSC): 0x6Ee4029D55Fd78d11Aaa627327c9A785850C44A2</p>
+</div>
+</body>
+</html>
